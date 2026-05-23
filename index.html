@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro-Product Bio-Reactor Kinetics Analyzer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- KaTeX for Beautiful Mathematics -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Navigation / Header -->
+  <header class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-emerald-600/30 rounded-xl border border-emerald-400/20">
+          <i data-lucide="beaker" class="w-8 h-8 text-emerald-300"></i>
+        </div>
+        <div>
+          <span class="text-xs font-semibold tracking-wider uppercase text-emerald-200 block">SFP: Agro Product Technology</span>
+          <h1 class="text-2xl font-bold tracking-tight">Bio-Reactor Kinetics Analyzer</h1>
+        </div>
+      </div>
+      <div class="bg-emerald-900/40 px-4 py-2 rounded-lg border border-emerald-500/20 text-center md:text-right">
+        <p class="text-xs text-emerald-200">Focused Crop Case:</p>
+        <p class="text-sm font-semibold text-white">MD2 Pineapple Peels & Yeast Fermentation</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Left Panel: Problem, Context, & Math Formulas (5 cols on lg) -->
+    <section class="lg:col-span-5 flex flex-col gap-6">
+      
+      <!-- Bioscience Scenario & Problem -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="leaf" class="w-5 h-5 text-emerald-600"></i>
+          <h2 class="text-lg font-bold text-slate-900">The Malaysian Agro-Waste Problem</h2>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          In Malaysia, MD2 pineapples (<span class="italic">Ananas comosus</span>) are highly prized, leading to massive post-harvest biomass waste. Pineapple peels represent up to <strong>35% of the total fruit weight</strong>. Instead of creating environmental pollution, Agro-Product Technologists valorize this waste by extracting simple sugars and fermenting them using local yeast strains (<span class="italic">Saccharomyces cerevisiae</span>) to produce <strong>second-generation bioethanol</strong>.
+        </p>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          To maximize yield, processing plants must monitor the <strong>Ethanol Concentration Rate of Change</strong>. If the rate stalls too early, yeast might be experiencing product-toxicity or nutrient depletion. This rate of change is modeled perfectly by the <strong>first derivative of the fermentation kinetics curve</strong>.
+        </p>
+      </div>
+
+      <!-- Mathematical Model & Derivative Section -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="binary" class="w-5 h-5 text-emerald-600"></i>
+          <h2 class="text-lg font-bold text-slate-900">The Kinetics Model & Derivative</h2>
+        </div>
+        
+        <p class="text-xs text-slate-500 mb-4">
+          Using a modified Logistic Growth model, we track the ethanol yield $P(t)$ in grams per liter (g/L) over fermentation time $t$ in hours.
+        </p>
+
+        <!-- KaTeX Math blocks -->
+        <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <div>
+            <span class="text-xs font-semibold text-slate-500 block mb-1">Concentration Function, $P(t)$:</span>
+            <div id="math-function" class="text-base py-1 overflow-x-auto text-emerald-800"></div>
+          </div>
+          <hr class="border-slate-200">
+          <div>
+            <span class="text-xs font-semibold text-slate-500 block mb-1">The Derivative Rate of Change, $P'(t)$:</span>
+            <div id="math-derivative" class="text-base py-1 overflow-x-auto text-emerald-800"></div>
+            <span class="text-[10px] text-slate-400 block mt-1">Units: grams per liter per hour (g/L/h)</span>
+          </div>
+        </div>
+
+        <div class="mt-4 text-xs text-slate-600 space-y-1 bg-amber-50/70 border border-amber-200/50 p-3 rounded-lg">
+          <span class="font-bold text-amber-800 block mb-1"><i data-lucide="info" class="inline w-3.5 h-3.5 mr-1 align-text-bottom"></i>Biological Interpretations:</span>
+          <p><strong>$P(t)$</strong> tells us how much bioethanol has accumulated in the bioreactor at any hour.</p>
+          <p><strong>$P'(t)$</strong> (the derivative) tells us the exact speed of production at that second. It represents the efficiency of our biocatalysts!</p>
+        </div>
+      </div>
+
+      <!-- Real Malaysian Data Reference -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="flex items-center gap-2 mb-3">
+          <i data-lucide="book-open" class="w-5 h-5 text-emerald-600"></i>
+          <h2 class="text-sm font-bold text-slate-900">Scientific Reference & Data Sources</h2>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          The kinetic coefficients in this model (maximum yield of ~48 g/L, peak growth around 20 hours) are inspired by realistic research on agricultural waste valorization:
+        </p>
+        <ul class="mt-2 space-y-2 text-xs text-slate-600">
+          <li class="flex items-start gap-2">
+            <span class="text-emerald-500 font-bold">•</span>
+            <span>
+              <strong>Malaysian Journal of Microbiology (MJM):</strong> 
+              <span class="italic">"Bioethanol production from MD2 pineapple waste peels using optimization strategies..."</span> (MJM-2021)
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-emerald-500 font-bold">•</span>
+            <span>
+              <strong>MARDI (J. Trop. Agric. and Fd. Sc.):</strong>
+              <span class="italic">"Valorisation of tropical agricultural waste biomass for bio-derived organic compounds in Malaysia."</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- Right Panel: Interactive Workbench (7 cols on lg) -->
+    <section class="lg:col-span-7 flex flex-col gap-6">
+      
+      <!-- Interactive Chart Area -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Interactive Bioreactor Chart</h2>
+            <p class="text-xs text-slate-500">Click anywhere on the curve to calculate the derivative & inspect the fermentation rate.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-semibold text-emerald-800">Bioreactor Running</span>
+          </div>
+        </div>
+
+        <!-- The Canvas -->
+        <div class="relative w-full aspect-[4/3] max-h-[400px]">
+          <canvas id="kineticsChart"></canvas>
+        </div>
+
+        <!-- Touch / Slider Controller -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <div class="flex justify-between items-center mb-2">
+            <label for="timeSlider" class="text-xs font-semibold text-slate-600 flex items-center gap-1">
+              <i data-lucide="sliders" class="w-3.5 h-3.5 text-emerald-600"></i>
+              Precision Scrubber (Fermentation Time):
+            </label>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded" id="sliderValDisplay">t = 20.0 hrs</span>
+          </div>
+          <input 
+            type="range" 
+            id="timeSlider" 
+            min="0" 
+            max="48" 
+            step="0.5" 
+            value="20" 
+            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600 focus:outline-none"
+          >
+          <div class="flex justify-between text-[10px] text-slate-400 mt-1 px-1">
+            <span>Inoculation (0h)</span>
+            <span>Exponential Phase (20h)</span>
+            <span>Batch Complete (48h)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-time Mathematical & Layman Analysis Panel -->
+      <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <!-- Accent light effect -->
+        <div class="absolute -right-16 -top-16 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl"></div>
+        
+        <h3 class="text-sm font-semibold text-emerald-400 tracking-wider uppercase mb-4 flex items-center gap-2">
+          <i data-lucide="gauge" class="w-4 h-4"></i>
+          Real-Time Sensor Readouts at <span id="current-hour-title" class="text-white underline decoration-emerald-400 underline-offset-4">20.0 hours</span>
+        </h3>
+
+        <!-- Digital Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          
+          <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs text-slate-400">Total Ethanol Yield</span>
+              <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-extrabold text-white" id="out-yield">24.00</span>
+              <span class="text-xs text-slate-400">g/L</span>
+            </div>
+            <span class="text-[10px] text-slate-400 block mt-1" id="math-out-yield">P(20.0)</span>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 p-4 rounded-xl relative">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs text-emerald-300 font-medium">Production Rate</span>
+              <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-extrabold text-emerald-300" id="out-rate">2.16</span>
+              <span class="text-xs text-emerald-400">g/L/h</span>
+            </div>
+            <span class="text-[10px] text-slate-400 block mt-1" id="math-out-rate">P'(20.0) [Derivative]</span>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs text-slate-400">Biological Phase</span>
+              <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+            <div class="text-base font-bold text-white uppercase tracking-tight" id="out-phase">
+              Exponential Phase
+            </div>
+            <span class="text-[10px] text-emerald-400 block mt-1" id="out-micro-status">Maximum biological metabolism</span>
+          </div>
+
+        </div>
+
+        <!-- Layman Explanation Box -->
+        <div class="bg-emerald-950/40 border border-emerald-500/20 p-4 rounded-xl">
+          <h4 class="text-xs font-bold text-emerald-300 mb-1 uppercase tracking-wider flex items-center gap-1.5">
+            <i data-lucide="message-square-more" class="w-3.5 h-3.5"></i>
+            Technologist's Layman Explanation
+          </h4>
+          <p class="text-xs text-slate-200 leading-relaxed" id="out-explanation">
+            At exactly 20.0 hours, the yeast is at its peak historical activity. For every hour that passes, the concentration of bioethanol surges by 2.16 grams in every liter of pineapple juice. This is the optimal metabolic zone for biological ethanol synthesis.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 mt-auto text-xs text-center">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="mb-2">Developed for undergraduate study in Malaysian <span class="text-emerald-400 font-semibold">[Agro Product Technology]</span> programs.</p>
+      <p class="text-slate-500">Integrating mathematical calculus (derivatives) with industrial bioconversion processes to combat agro-waste.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Constant parameters of our model:
+    // P(t) = L / (1 + e^(-k(t - t0)))
+    // L = 48 g/L (max concentration from pineapple sugar exhaustion)
+    // k = 0.18 (growth scaling constant / specific speed coefficient)
+    // t0 = 20 (midpoint time in hours representing the maximum growth rate)
+    const L = 48.0;
+    const k = 0.18;
+    const t0 = 20.0;
+
+    // Helper math functions
+    function P(t) {
+      return L / (1 + Math.exp(-k * (t - t0)));
+    }
+
+    function dP(t) {
+      const expTerm = Math.exp(-k * (t - t0));
+      return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+    }
+
+    // Tangent line calculator for plotting: y = dP(t_s) * (x - t_s) + P(t_s)
+    function calculateTangentLine(t_s) {
+      const slope = dP(t_s);
+      const y_s = P(t_s);
+      const lineData = [];
+      
+      // We will plot the tangent line spanning from t_s - 8 hours to t_s + 8 hours
+      const range = 8;
+      const start = Math.max(0, t_s - range);
+      const end = Math.min(48, t_s + range);
+      
+      for (let t = start; t <= end; t += 1) {
+        lineData.push({
+          x: t,
+          y: slope * (t - t_s) + y_s
+        });
+      }
+      return lineData;
+    }
+
+    // Dynamic phase and layman descriptions based on hour t
+    function getPhaseData(t) {
+      if (t < 8) {
+        return {
+          phase: "Lag Phase (Mula Biak)",
+          status: "Yeast adapting to pineapple juices",
+          explanation: `At hour ${t.toFixed(1)}, the yeast strains are acclimating to the acidic nature of MD2 pineapple juice. Sugar-digesting enzymes are being synthesized. The rate of change is very low (${dP(t).toFixed(3)} g/L/h) because cellular multiplication hasn't surged yet.`
+        };
+      } else if (t >= 8 && t < 16) {
+        return {
+          phase: "Acceleration Phase (Pecutan)",
+          status: "Rapid cellular multiplication commencing",
+          explanation: `At hour ${t.toFixed(1)}, bioethanol is accumulating quickly. The yeast is converting fructose and glucose steadily. The derivative is increasing, showing that the biological production is gathering rapid steam at ${dP(t).toFixed(2)} g/L per hour.`
+        };
+      } else if (t >= 16 && t <= 24) {
+        const isPeak = Math.abs(t - 20) <= 1.5;
+        return {
+          phase: isPeak ? "Peak Log Phase (Kemuncak Log)" : "Exponential Phase (Eksponen)",
+          status: isPeak ? "MAXIMUM kinetic productivity" : "Unrestricted sugar fermentation",
+          explanation: isPeak 
+            ? `At exactly hour ${t.toFixed(1)}, the system hits absolute peak efficiency! The rate of change is ${dP(t).toFixed(2)} g/L/h. This is the optimal chemical engine phase before environmental limitations begin to choke yeast metabolism.`
+            : `At hour ${t.toFixed(1)}, the system is in top gear. Yeast is highly active, producing ethanol at ${dP(t).toFixed(2)} g/L/h. The tangent slope is very steep, visually highlighting the high derivative value.`
+        };
+      } else if (t > 24 && t < 38) {
+        return {
+          phase: "Deceleration Phase (Penyusutan)",
+          status: "Accumulating toxicity & declining sugars",
+          explanation: `At hour ${t.toFixed(1)}, the rate of change is declining (${dP(t).toFixed(2)} g/L/h). This occurs because rising ethanol concentrations (~${P(t).toFixed(1)} g/L) are starting to stress the yeast cells, combined with the reduction of available pineapple sugars.`
+        };
+      } else {
+        return {
+          phase: "Stationary/Exhaustion Phase (Pegun)",
+          status: "Reaction complete. Harvest state",
+          explanation: `At hour ${t.toFixed(1)}, the derivative is close to zero (${dP(t).toFixed(3)} g/L/h). Almost all sugars in the MD2 pineapple peel extract have been processed. Bioethanol accumulation is finished, and the curve has flattened out. It is time to harvest the bioreactor!`
+        };
+      }
+    }
+
+    // Typeset KaTeX formulas on load
+    window.onload = function() {
+      // P(t) equation
+      katex.render(
+        "P(t) = \\frac{48.0}{1 + e^{-0.18(t - 20)}} \\quad \\text{(g/L)}", 
+        document.getElementById('math-function'), 
+        { throwOnError: false, displayMode: true }
+      );
+      
+      // P'(t) equation
+      katex.render(
+        "P'(t) = \\frac{8.64 \\cdot e^{-0.18(t - 20)}}{(1 + e^{-0.18(t - 20)})^2} \\quad \\text{(g/L/h)}", 
+        document.getElementById('math-derivative'), 
+        { throwOnError: false, displayMode: true }
+      );
+
+      // Trigger standard visual update
+      updateSensorAnalysis(20.0);
+    };
+
+    // Prepare arrays of data points for plotting
+    const timeLabels = [];
+    const curvePoints = [];
+    for (let t = 0; t <= 48; t += 0.5) {
+      timeLabels.push(t);
+      curvePoints.push({ x: t, y: P(t) });
+    }
+
+    // Create Chart.js structure
+    const ctx = document.getElementById('kineticsChart').getContext('2d');
+    
+    // Initial datasets
+    let initialSelectedTime = 20.0;
+    let initialTangentData = calculateTangentLine(initialSelectedTime);
+
+    const kineticsChart = new Chart(ctx, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: 'Bioethanol Yield P(t)',
+            data: curvePoints,
+            showLine: true,
+            borderColor: '#059669', // Emerald 600
+            borderWidth: 3,
+            pointRadius: 0,
+            fill: false,
+            tension: 0.2
+          },
+          {
+            label: 'Tangent at Selected Point P\'(t)',
+            data: initialTangentData,
+            showLine: true,
+            borderColor: '#f59e0b', // Amber 500
+            borderDash: [5, 5],
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: false
+          },
+          {
+            label: 'Selected Bioreactor State',
+            data: [{ x: initialSelectedTime, y: P(initialSelectedTime) }],
+            pointBackgroundColor: '#f59e0b',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 8,
+            pointHoverRadius: 10
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+            labels: {
+              boxWidth: 15,
+              font: {
+                family: 'Plus Jakarta Sans',
+                size: 11
+              }
+            }
+          },
+          tooltip: {
+            enabled: false // Custom text boxes handles details much better than raw tooltips
+          }
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            min: 0,
+            max: 48,
+            title: {
+              display: true,
+              text: 'Fermentation Time (Hours)',
+              font: {
+                family: 'Plus Jakarta Sans',
+                weight: '600',
+                size: 12
+              }
+            },
+            grid: {
+              color: '#f1f5f9'
+            }
+          },
+          y: {
+            min: 0,
+            max: 55,
+            title: {
+              display: true,
+              text: 'Bioethanol Yield (g/L)',
+              font: {
+                family: 'Plus Jakarta Sans',
+                weight: '600',
+                size: 12
+              }
+            },
+            grid: {
+              color: '#f1f5f9'
+            }
+          }
+        },
+        onClick: (event, activeElements) => {
+          // If clicked anywhere on the canvas, convert pixels to scale coordinates
+          const points = kineticsChart.helpers.getRelativePosition(event, kineticsChart);
+          const xValue = kineticsChart.scales.x.getValueForPixel(points.x);
+          
+          if (xValue >= 0 && xValue <= 48) {
+            // Snap to 0.5 decimal interval to align with slider
+            const snappedTime = Math.round(xValue * 2) / 2;
+            updateApp(snappedTime);
+          }
+        }
+      }
+    });
+
+    // Update function linking everything
+    function updateApp(t) {
+      // Bound the input
+      t = Math.max(0, Math.min(48, t));
+
+      // 1. Update slider & its value text
+      const slider = document.getElementById('timeSlider');
+      slider.value = t;
+      document.getElementById('sliderValDisplay').textContent = `t = ${t.toFixed(1)} hrs`;
+
+      // 2. Update datasets in Chart
+      kineticsChart.data.datasets[1].data = calculateTangentLine(t);
+      kineticsChart.data.datasets[2].data = [{ x: t, y: P(t) }];
+      kineticsChart.update('none'); // Update without full layout recalculations for extreme smooth transitions
+
+      // 3. Update mathematical & biological sensor readouts
+      updateSensorAnalysis(t);
+    }
+
+    function updateSensorAnalysis(t) {
+      const yieldVal = P(t);
+      const rateVal = dP(t);
+      const phaseInfo = getPhaseData(t);
+
+      // Numerical Readouts
+      document.getElementById('current-hour-title').textContent = `${t.toFixed(1)} hours`;
+      document.getElementById('out-yield').textContent = yieldVal.toFixed(2);
+      document.getElementById('out-rate').textContent = rateVal.toFixed(3);
+      document.getElementById('out-phase').textContent = phaseInfo.phase;
+      document.getElementById('out-micro-status').textContent = phaseInfo.status;
+      document.getElementById('out-explanation').textContent = phaseInfo.explanation;
+
+      // Update KaTeX formulas dynamically inside the readout labels for educational rigor
+      document.getElementById('math-out-yield').textContent = `P(${t.toFixed(1)}) = ${yieldVal.toFixed(2)} g/L`;
+      document.getElementById('math-out-rate').textContent = `P'(${t.toFixed(1)}) = ${rateVal.toFixed(3)} g/L/h`;
+    }
+
+    // Attach listener to Slider
+    document.getElementById('timeSlider').addEventListener('input', (e) => {
+      const t = parseFloat(e.target.value);
+      updateApp(t);
+    });
+  </script>
+</body>
+</html>
